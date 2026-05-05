@@ -12,7 +12,11 @@ def play_game():
     guessed_letters = []
     while mistakes < len(STAGES) - 1:
           guess = input("Guess a letter: ").lower()
-          
+
+        # Validation: ensure only a single alphabetical character
+          if not guess.isalpha() or len(guess) != 1:
+            print("Please enter a single letter.")
+            continue
           if guess in secret_word:
               print(f"Correct! {guess} is in the word.")
               guessed_letters.append(guess)
